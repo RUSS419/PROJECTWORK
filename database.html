@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghanaian Delights - Authentic Cuisine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="database.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <h1>Ghanaian <span>Delights</span></h1>
+                </div>
+               
+                <div class="cart-icon" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Auth Section (Login/Signup) -->
+    <section class="auth-section" id="auth-page">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-form="login">Login</div>
+                    <div class="auth-tab" data-form="signup">Sign Up</div>
+                </div>
+                
+                <!-- Login Form -->
+                <div class="auth-form active" id="login-form">
+                    <h2>Welcome Back!</h2>
+                    <p>Sign in to continue to Ghanaian Delights</p>
+                    <form action="connect.php"method="post">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password">
+                    </div>
+                    <button class="auth-button" id="login-btn">Login</button>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+                    </div>
+                    </form>
+                </div>
+                
+                
+                <!-- Signup Form -->
+                <div class="auth-form" id="signup-form">
+                    <h2>Create Account</h2>
+                    <p>Join Ghanaian Delights to start ordering</p>
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <input type="password" id="signup-confirm" placeholder="Confirm your password">
+                    </div>
+                    <button class="auth-button" id="signup-btn">Sign Up</button>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Home Page -->
+    <section id="home-page" class="full-page">
+        <div class="container">
+            <div class="hero">
+                <h2>Authentic Ghanaian Cuisine</h2>
+                <p>Experience the rich flavors of Ghana with our carefully prepared traditional dishes delivered right to your doorstep.</p>
+                <button class="hero-button" id="start-order-btn"></button>
+            </div>
+
+            <div class="category-tabs">
+                <button class="tab active" data-category="breakfast">Breakfast</button>
+                <button class="tab" data-category="lunch">Lunch</button>
+                <button class="tab" data-category="supper">Supper</button>
+                <button class="tab" data-category="all">All Dishes</button>
+            </div>
+
+            <div class="food-grid">
+                <!-- Breakfast Items -->
+                <div class="food-card" data-category="breakfast">
+                    <div class="food-image">
+                        <img src="koko.jpg" alt="Hausa Koko with Koose">
+                    </div>
+                    <div class="food-info">
+                        <h3 class="food-title">Hausa Koko with Koose</h3>
+                        <p class="food-description">Spicy millet porridge served with fried bean cakes</p>
+                        <p class="food-price">₵15.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="food-card" data-category="breakfast">
+                    <div class="food-image">
+                        <img src="waakye.jpg" alt="Waakye">
+                    </div>
+                    <div class="food-info">
+                        <h3 class="food-title">Waakye</h3>
+                        <p class="food-description">Rice and beans served with spaghetti, boiled eggs and stew</p>
+                        <p class="food-price">₵20.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="food-card" data-category="breakfast">
+                    <div class="food-image">
+                        <img src="tombrown.jpg" alt="Tom Brown">
+                    </div>
+                    <div class="food-info">
+                        <h3 class="food-title">Tom Brown</h3>
+                        <p class="food-description">Roasted maize porridge, nutritious and filling</p>
+                        <p class="food-price">₵12.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Lunch Items -->
+                <div class="food-card" data-category="lunch">
+                    <div class="food-image">
+                        <img src="jollof.jpg" alt="Jollof Rice with Chicken">
+                    </div>
+                    <div class="food-info">
+                        <h3 class="food-title">Jollof Rice with Chicken</h3>
+                        <p class="food-description">Flavorful one-pot rice dish served with fried chicken</p>
+                        <p class="food-price">₵35.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="food-card" data-category="lunch">
+                    <div class="food-image">
+                        <img src="banku.jpg" alt="Banku with Tilapia">
+                    </div>
+                    <div class="food-info">
+                        <h3 class="food-title">Banku with Tilapia</h3>
+                        <p class="food-description">Fermented corn and cassava dough with grilled tilapia and pepper sauce</p>
+                        <p class="food-price">₵40.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="food-card" data-category="lunch">
+                    <div class="food-image">
+                        <img src="fufu.jpg" alt="Fufu with Light Soup">
+                    </div>
+                    <div class="food-info">
+                        <h3 class="food-title">Fufu with Light Soup</h3>
+                        <p class="food-description">Pounded cassava and plantain dough with goat meat light soup</p>
+                        <p class="food-price">₵35.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Supper Items -->
+                <div class="food-card" data-category="supper">
+                    <div class="food-image">
+                        <img src="tz.jpg" alt="Tuo Zaafi with Ayoyo Soup">
+                    </div>
+                    <div class="food-info">
+                        <h3 class="food-title">Tuo Zaafi with Ayoyo Soup</h3>
+                        <p class="food-description">Northern Ghana staple food with green leafy soup</p>
+                        <p class="food-price">₵30.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="food-card" data-category="supper">
+                    <div class="food-image">
+                        <img src="yam.jpg" alt="Ampesi with Kontomire Stew">
+                    </div>
+                    <div class="food-info">
+                        <h3 class="food-title">Ampesi with Kontomire Stew</h3>
+                        <p class="food-description">Boiled yam and plantain with cocoyam leaves stew</p>
+                        <p class="food-price">₵28.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="food-card" data-category="supper">
+                    <div class="food-image">
+                        <img src="kelewele.jpg" alt="Kelewele with Groundnuts">
+                    </div>
+                    <div class="food-info">
+                        <h3 class="food-title">Kelewele with Groundnuts</h3>
+                        <p class="food-description">Spicy fried ripe plantains with roasted groundnuts</p>
+                        <p class="food-price">₵15.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="food-card" data-category="supper">
+                    <div class="food-image">
+                        <img src="omotuo.jpg" alt="Omo Tuo with Groundnut Soup">
+                    </div>
+                    <div class="food-info">
+                        <h3 class="food-title">Omo Tuo with Groundnut Soup</h3>
+                        <p class="food-description">Rice balls served with rich groundnut soup</p>
+                        <p class="food-price">₵32.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkout Section (Appears at the end) -->
+            <div id="checkout-section">
+                <h2 class="checkout-title">Checkout</h2>
+                <div class="checkout-items">
+                    <p>Your cart is empty</p>
+                </div>
+                <div class="checkout-total">
+                    <span>Total:</span>
+                    <span id="checkout-total">₵0.00</span>
+                </div>
+                
+                <div class="checkout-form">
+                    <h3>Delivery Information</h3>
+                    <div class="form-group">
+                        <label for="delivery-name">Full Name</label>
+                        <input type="text" id="delivery-name" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="delivery-address">Delivery Address</label>
+                        <input type="text" id="delivery-address" placeholder="Enter your delivery address">
+                    </div>
+                    <div class="form-group">
+                        <label for="delivery-phone">Phone Number</label>
+                        <input type="tel" id="delivery-phone" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <h3>Payment Method</h3>
+                    <div class="form-group">
+                        <select id="payment-method" class="form-input">
+                            <option value="">Select payment method</option>
+                            <option value="mobile_money">Mobile Money</option>
+                            <option value="cash">Cash on Delivery</option>
+                            <option value="card">Credit/Debit Card</option>
+                        </select>
+                    </div>
+                    
+                    <button class="checkout-btn" id="place-order-btn">Place Order</button>
+                </div>
+            </div>
+
+            <!-- Order Confirmation -->
+            <div class="order-confirmation">
+                <h2 class="confirmation-title">Order Confirmed!</h2>
+                <p class="confirmation-message">Thank you for your order. Your delicious Ghanaian meal is being prepared and will be delivered soon.</p>
+                <div class="order-details">
+                    <h3>Order Details:</h3>
+                    <p id="order-summary"></p>
+                    <p id="delivery-info"></p>
+                </div>
+                <button class="checkout-btn" id="new-order-btn">Place New Order</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Ghanaian Delights brings you the authentic taste of Ghana with traditional recipes passed down through generations.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> uenr fiapre, Sunyani, Ghana</p>
+                    <p><i class="fas fa-phone"></i> +233 503 554 309</p>
+                    <p><i class="fas fa-envelope"></i> info@ghanaiandelights.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ghanaian Delights. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        import supabase from "../config/supabaseClient"
+
+        const Home =() =>{
+            console.log(supabase)
+
+           return(
+            <div className="page home">
+                <h2>Home</h2>
+                </div>
+            )
+            
+        }
+        export default Home
+
+        // Cart functionality
+        let cart = [];
+        let cartCount = 0;
+        let isLoggedIn = false;
+        
+        // Toggle between login and signup forms
+        document.querySelectorAll('.auth-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const formId = tab.getAttribute('data-form');
+                
+                // Update active tab
+                document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show selected form
+                document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+                document.getElementById(`${formId}-form`).classList.add('active');
+            });
+        });
+        
+        // Show signup form
+        document.getElementById('show-signup').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector('[data-form="signup"]').classList.add('active');
+            
+            document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+            document.getElementById('signup-form').classList.add('active');
+        });
+        
+        // Show login form
+        document.getElementById('show-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector('[data-form="login"]').classList.add('active');
+            
+            document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+            document.getElementById('login-form').classList.add('active');
+        });
+        
+        // Login functionality
+        document.getElementById('login-btn').addEventListener('click', () => {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                alert('Please enter both email and password');
+                return;
+            }
+            
+            // Simulate login
+            isLoggedIn = true;
+            document.getElementById('auth-page').style.display = 'none';
+            document.getElementById('home-page').classList.add('active');
+        });
+        
+        // Signup functionality
+        document.getElementById('signup-btn').addEventListener('click', () => {
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            
+            if (!name || !email || !password || !confirm) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            // Simulate signup
+            isLoggedIn = true;
+            document.getElementById('auth-page').style.display = 'none';
+            document.getElementById('home-page').classList.add('active');
+        });
+        
+        // Category Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const category = tab.getAttribute('data-category');
+                filterFoods(category);
+            });
+        });
+
+        // Filter foods by category
+        function filterFoods(category) {
+            document.querySelectorAll('.food-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                if (!isLoggedIn) {
+                    alert('Please login or signup first');
+                    document.getElementById('auth-page').style.display = 'flex';
+                    document.getElementById('home-page').classList.remove('active');
+                    window.scrollTo(0, 0);
+                    return;
+                }
+                
+                const foodCard = button.closest('.food-card');
+                const foodName = foodCard.querySelector('.food-title').textContent;
+                const foodPrice = foodCard.querySelector('.food-price').textContent;
+                const foodImage = foodCard.querySelector('.food-image img').src;
+                
+                // Add to cart
+                cart.push({
+                    name: foodName,
+                    price: foodPrice,
+                    image: foodImage
+                });
+                
+                // Update cart count
+                cartCount++;
+                document.querySelector('.cart-count').textContent = cartCount;
+                
+                // Show confirmation
+                button.textContent = 'Added!';
+                setTimeout(() => {
+                    button.textContent = 'Add to Cart';
+                }, 1500);
+            });
+        });
+
+        // Show checkout section
+        document.getElementById('cart-btn').addEventListener('click', () => {
+            if (!isLoggedIn) {
+                alert('Please login or signup first');
+                document.getElementById('auth-page').style.display = 'flex';
+                document.getElementById('home-page').classList.remove('active');
+                window.scrollTo(0, 0);
+                return;
+            }
+            
+            if (cart.length > 0) {
+                showCheckout();
+            } else {
+                alert('Your cart is empty. Please add some items first.');
+            }
+        });
+
+        document.getElementById('start-order-btn').addEventListener('click', () => {
+            if (cart.length > 0) {
+                showCheckout();
+            } else {
+                alert('Please add some items to your cart first.');
+            }
+        });
+
+        // Show checkout section
+        function showCheckout() {
+            const checkoutSection = document.getElementById('checkout-section');
+            checkoutSection.style.display = 'block';
+            
+            // Update checkout items
+            const checkoutItems = document.querySelector('.checkout-items');
+            checkoutItems.innerHTML = '';
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'checkout-item';
+                itemElement.innerHTML = `
+                    <span>${item.name}</span>
+                    <span>${item.price}</span>
+                `;
+                checkoutItems.appendChild(itemElement);
+                
+                // Calculate total
+                total += parseFloat(item.price.replace('₵', ''));
+            });
+            
+            document.getElementById('checkout-total').textContent = `₵${total.toFixed(2)}`;
+            
+            // Scroll to checkout
+            checkoutSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Place order
+        document.getElementById('place-order-btn').addEventListener('click', () => {
+            const name = document.getElementById('delivery-name').value;
+            const address = document.getElementById('delivery-address').value;
+            const phone = document.getElementById('delivery-phone').value;
+            const payment = document.getElementById('payment-method').value;
+            
+            if (!name || !address || !phone || !payment) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Hide checkout, show confirmation
+            document.getElementById('checkout-section').style.display = 'none';
+            document.querySelector('.order-confirmation').style.display = 'block';
+            
+            // Update order details
+            let total = 0;
+            let orderSummary = '';
+            
+            cart.forEach(item => {
+                orderSummary += `${item.name} - ${item.price}<br>`;
+                total += parseFloat(item.price.replace('₵', ''));
+            });
+            
+            document.getElementById('order-summary').innerHTML = `
+                <strong>Items:</strong><br>
+                ${orderSummary}
+                <strong>Total: ₵${total.toFixed(2)}</strong>
+            `;
+            
+            document.getElementById('delivery-info').innerHTML = `
+                <strong>Delivery to:</strong> ${address}<br>
+                <strong>Contact:</strong> ${name}, ${phone}<br>
+                <strong>Payment method:</strong> ${payment}
+            `;
+            
+            // Scroll to confirmation
+            document.querySelector('.order-confirmation').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // New order
+        document.getElementById('new-order-btn').addEventListener('click', () => {
+            // Reset cart
+            cart = [];
+            cartCount = 0;
+            document.querySelector('.cart-count').textContent = cartCount;
+            
+            // Hide confirmation
+            document.querySelector('.order-confirmation').style.display = 'none';
+            
+            // Reset form
+            document.getElementById('delivery-name').value = '';
+            document.getElementById('delivery-address').value = '';
+            document.getElementById('delivery-phone').value = '';
+            document.getElementById('payment-method').value = '';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+
+        // Initialize the page
+        filterFoods('all');
+    </script>
+</body>
+</html>
